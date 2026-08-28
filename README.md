@@ -1,23 +1,54 @@
-# 💫 About Me:
-🛠️ I specialize in building AI systems across domains — from generative modeling and representation learning to quantitative strategy research. Currently, I’m developing a portfolio strategy simulator that integrates alpha signal generation, dynamic capital allocation, and backtesting frameworks to evaluate financial hypotheses in real time.
-🤝 I’m looking to collaborate on AI-first products, research-driven automation, and decision intelligence systems
-🙋 I’m looking for help with optimizing modular ML workflows and orchestrating multi-agent infrastructure
-🌱 I’m currently exploring LangGraph, agentic systems, and explainable AI in finance and healthcare
-💬 Ask me about training generative models, building from-scratch ML pipelines, or deploying research prototypes end-to-end
-⚡ Fun fact: I recreated a complex simulation from a published paper, matching both its numerical dynamics and visual fidelity
+# Nikhil Pandey
 
-
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/nikhilpandey19) [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)](https://youtube.com/@@nikhilpandey5233) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:pandey.nikh@northeastern.edu) 
-
-# 💻 Tech Stack:
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-FDEE21?style=for-the-badge&logo=apachespark&logoColor=black) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=for-the-badge&logo=Keras&logoColor=white) ![mlflow](https://img.shields.io/badge/mlflow-%23d9ead3.svg?style=for-the-badge&logo=numpy&logoColor=blue) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=for-the-badge&logo=plotly&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=%white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![nVIDIA](https://img.shields.io/badge/cuda-000000.svg?style=for-the-badge&logo=nVIDIA&logoColor=green) ![Power Bi](https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black) ![Terraform](https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white) ![Jira](https://img.shields.io/badge/jira-%230A0FFF.svg?style=for-the-badge&logo=jira&logoColor=white)
-
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=nikhilp0799&limit=5&theme=dark&combine_all_yearly_contributions=true)
+**AI Engineer — production LLM, agentic and retrieval systems, and the verification underneath them.**
+Boston, MA · MS Information Systems, Northeastern University (Dec 2026)
 
 ---
-[![](https://visitcount.itsvg.in/api?id=nikhilp0799&icon=0&color=0)](https://visitcount.itsvg.in)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+### The thing I keep coming back to
+
+I once audited a model's confidence against its realized error and found the two uncorrelated — it was most certain exactly where it was wrong. I'd been routing human review by confidence for months.
+
+So I build gates: deterministic verifiers that override the model when it contradicts its source, evaluation harnesses that reject changes before they ship, and review queues ranked on measured error rather than what the model believes. A wrong answer with no warning is worse than a missing one, because someone acts on it.
+
+---
+
+### What I've built
+
+**Shizen** — sole engineer, no codebase, no team, first production release in four months. Four Python services on AWS EKS, agentic document discovery across ~33 sources, LLM extraction with page-level citation verification, and a bitemporal warehouse where every stored value traces back to its source document and date. Cost per unit went from $2.50 to $0.20; 5,457 review items cleared by folding reviewer corrections back into the pipeline as rules.
+
+**Civica** — distributed PySpark ETL on Databricks for financial and healthcare clients, 50K+ documents daily, 5+ TB through Azure Data Factory, under regulated data-handling standards.
+
+---
+
+### Selected work
+
+| Project | What it is | Result |
+|---|---|---|
+| **Policy optimization from scratch** | PPO with GAE and a learned critic, an advantage-weighted variant with a smooth-max reference baseline, and REINFORCE — three algorithms against Qwen2.5-3B with no reference code | 88% on countdown + multiplication, 39+ H100 runs |
+| **Learned agent orchestration** | REINFORCE controller selecting reasoning and validation operators per problem, optimizing score minus weighted cost | 87.8% pass@1 (144/164) on HumanEval+ |
+| **Derivatives risk engine** | Arbitrage-free SVI surfaces, VaR and ES by full revaluation and Taylor expansion, Kupiec and Christoffersen backtests, PCA factors, reverse stress | Two independent risk methods, cross-validated |
+| **MCTS + LLM-guided search** | Monte Carlo Tree Search with UCT from scratch, extended with language-model priors for the 24-Game | 80% vs 60% heuristic baseline |
+| **Multi-armed bandits** | ε-greedy and gradient bandits, softmax preferences with and without baseline | Sutton & Barto Fig 2.2 reproduced, 2,000 × 1,000 |
+| **Identity anonymization GANs** | Conditional GANs stripping identity while preserving downstream-useful attributes, with representation disentanglement | Adversarial training, PyTorch |
+
+Every figure above is traceable to a log, CSV or checkpoint in its repo. I audited these myself and removed the ones that weren't.
+
+---
+
+### Stack
+
+**Languages** — Python · SQL · TypeScript · Java · Shell
+**LLM & Agents** — LangChain · LangGraph · MCP · Function calling · Multi-agent orchestration · Claude, GPT, Gemini
+**Retrieval** — RAG · FAISS · Pinecone · Embeddings · Semantic chunking · Document AI / OCR
+**ML** — PyTorch · TensorFlow · Keras · scikit-learn · Hugging Face · Transformers · RL (PPO, A\*-PO, REINFORCE) · Bandits · Conformal prediction
+**Evaluation** — Eval harnesses · A/B gating · Hand-labeled sets · Calibration auditing · Release gates · Failure analysis
+**Data** — PySpark · Databricks · Airflow · dbt · Azure Data Factory · Postgres · DuckDB · Redis · Snowflake
+**Infra** — Docker · Kubernetes (EKS) · FastAPI · MLflow · Terraform · CI/CD (GitHub Actions, Azure DevOps) · AWS · GCP (Vertex AI, Cloud Run) · Azure · Modal
+**Quant** — Backtesting · Temporal validation · PCA · Monte Carlo · VaR / ES · Coverage tests
+
+---
+
+### Reach me
+
+[LinkedIn](https://www.linkedin.com/in/nikhilpandey19) · [Portfolio](https://portfolio-nikhilpandey.netlify.app/) · [Email](mailto:npandey0799@gmail.com)
