@@ -1,54 +1,62 @@
 # Nikhil Pandey
 
-**AI Engineer — production LLM, agentic and retrieval systems, and the verification underneath them.**
-Boston, MA · MS Information Systems, Northeastern University (Dec 2026)
+**I build AI agents, the environments they run in, and the checks that tell you when to trust them.**
+Boston, MA · moving to SF or NYC · M.S. Information Systems, Northeastern (Dec 2026) · available January 2027
 
 ---
+
+### What I'm looking for
+
+A founding or early engineering role at an AI startup working on **coding agents, RL environments, evals, or production agent infrastructure**. I want to own a hard problem end to end, talk to the people using what I build, and ship every week. If your team is building the layer that makes agents reliable, I'd like to talk.
 
 ### The thing I keep coming back to
 
-I once audited a model's confidence against its realized error and found the two uncorrelated — it was most certain exactly where it was wrong. I'd been routing human review by confidence for months.
+I once audited a model's confidence against reality: rows it scored 0.8 to 1.0 were confirmed on the page only 42% of the time. It was most certain exactly where it was wrong, and we had been routing human review by that number.
 
-So I build gates: deterministic verifiers that override the model when it contradicts its source, evaluation harnesses that reject changes before they ship, and review queues ranked on measured error rather than what the model believes. A wrong answer with no warning is worse than a missing one, because someone acts on it.
-
----
-
-### What I've built
-
-**Shizen** — sole engineer, no codebase, no team, first production release in four months. Four Python services on AWS EKS, agentic document discovery across ~33 sources, LLM extraction with page-level citation verification, and a bitemporal warehouse where every stored value traces back to its source document and date. Cost per unit went from $2.50 to $0.20; 5,457 review items cleared by folding reviewer corrections back into the pipeline as rules.
-
-**Civica** — distributed PySpark ETL on Databricks for financial and healthcare clients, 50K+ documents daily, 5+ TB through Azure Data Factory, under regulated data-handling standards.
+Since then I build the gates: deterministic verifiers that override the model when it contradicts its source, eval harnesses that reject changes before they ship, and noise estimates on every result. Generating code is no longer the bottleneck. Verifying it is.
 
 ---
 
-### Selected work
+### Recent work
+
+**Terminal-Bench 3 study** · *can a fully specified, honestly graded task beat a frontier coding agent?*
+I built original Terminal-Bench 3 tasks in Harbor (finance and data engineering) and ran Claude Opus 5 and gpt-5.6-sol on them repeatedly in Docker sandboxes, after blind kill-tests. Every task is deterministic and uncheatable: the oracle scores 1.0, while no-op and scripted cheat agents score 0. Every apparent model failure traced back to ambiguity in my own spec, never the model. The only difficulty that held was an unstated concurrency window the agent's own tests could not trigger.
+
+**EQD Risk Engine** · [eqd-risk-engine.vercel.app](https://eqd-risk-engine.vercel.app/) · *built from scratch, runs every weekday on live option data*
+Volatility surfaces, Monte Carlo pricing of exotics, VaR, stress tests and a daily P&L explain, plus a tool-using LLM agent that investigates any day the model cannot explain. I took the average daily unexplained P&L from 105bp to about 3bp of book value, one measured cause at a time. The agent is scored by a benchmark with answer keys (clean-day accuracy 0% to 94%) and a fact-checker with zero false alarms. 2,000+ tests, and every wrong turn is written down next to its fix.
+
+**Shizen** · AI & Data Engineer · Jan to Apr 2026
+Broke a Python monolith into microservices and built the agent and data layer: tool-calling agents that find and verify company disclosures, LLM extraction where every one of 28K+ figures cites its page, a two-timeline store that answers "what did we know, and when", and A/B evals that block prompt changes with no measured gain. Cut cost per company 49%. Used Claude Code daily across nine repos, with file-based agent memory and hooks that enforce guardrails.
+
+**SociaBee** · Early Engineer (part-time) · Sep 2026 to present
+React Native and TypeScript app on a Python and PostgreSQL API. Exactly-once ledger crediting, per-account isolation enforced by tests, and a CI pipeline proven to block every deliberately injected defect.
+
+**Civica** · 2022 to 2024 · Distributed PySpark on Databricks for financial and healthcare clients, 50K+ documents a day.
+
+---
+
+### Selected projects
 
 | Project | What it is | Result |
 |---|---|---|
-| **Policy optimization from scratch** | PPO with GAE and a learned critic, an advantage-weighted variant with a smooth-max reference baseline, and REINFORCE — three algorithms against Qwen2.5-3B with no reference code | 88% on countdown + multiplication, 39+ H100 runs |
-| **Learned agent orchestration** | REINFORCE controller selecting reasoning and validation operators per problem, optimizing score minus weighted cost | 87.8% pass@1 (144/164) on HumanEval+ |
-| **Derivatives risk engine** | Arbitrage-free SVI surfaces, VaR and ES by full revaluation and Taylor expansion, Kupiec and Christoffersen backtests, PCA factors, reverse stress | Two independent risk methods, cross-validated |
+| **Policy optimization from scratch** | PPO with GAE and a learned critic, an advantage-weighted variant with a smooth-max reference baseline, and REINFORCE, implemented against Qwen2.5-3B without reference code | 88% on countdown and multiplication, 39+ H100 runs |
+| **Learned agent orchestration** | A REINFORCE controller that picks reasoning and validation operators per problem, optimizing score minus weighted cost | 87.8% pass@1 (144/164) on HumanEval+ |
+| **Derivatives risk engine** | Arbitrage-free SVI surfaces, VaR and ES by full revaluation, Kupiec and Christoffersen backtests, PCA factors, reverse stress | Two independent risk methods, cross-validated |
 | **MCTS + LLM-guided search** | Monte Carlo Tree Search with UCT from scratch, extended with language-model priors for the 24-Game | 80% vs 60% heuristic baseline |
-| **Multi-armed bandits** | ε-greedy and gradient bandits, softmax preferences with and without baseline | Sutton & Barto Fig 2.2 reproduced, 2,000 × 1,000 |
-| **Identity anonymization GANs** | Conditional GANs stripping identity while preserving downstream-useful attributes, with representation disentanglement | Adversarial training, PyTorch |
+| **Multi-armed bandits** | ε-greedy and gradient bandits, softmax preferences with and without a baseline | Sutton & Barto Fig. 2.2 reproduced, 2,000 × 1,000 |
 
-Every figure above is traceable to a log, CSV or checkpoint in its repo. I audited these myself and removed the ones that weren't.
+Every figure here traces to a log, CSV or checkpoint in its repo. I audited them myself and removed the ones that didn't.
 
 ---
 
 ### Stack
 
-**Languages** — Python · SQL · TypeScript · Java · Shell
-**LLM & Agents** — LangChain · LangGraph · MCP · Function calling · Multi-agent orchestration · Claude, GPT, Gemini
-**Retrieval** — RAG · FAISS · Pinecone · Embeddings · Semantic chunking · Document AI / OCR
-**ML** — PyTorch · TensorFlow · Keras · scikit-learn · Hugging Face · Transformers · RL (PPO, A\*-PO, REINFORCE) · Bandits · Conformal prediction
-**Evaluation** — Eval harnesses · A/B gating · Hand-labeled sets · Calibration auditing · Release gates · Failure analysis
-**Data** — PySpark · Databricks · Airflow · dbt · Azure Data Factory · Postgres · DuckDB · Redis · Snowflake
-**Infra** — Docker · Kubernetes (EKS) · FastAPI · MLflow · Terraform · CI/CD (GitHub Actions, Azure DevOps) · AWS · GCP (Vertex AI, Cloud Run) · Azure · Modal
-**Quant** — Backtesting · Temporal validation · PCA · Monte Carlo · VaR / ES · Coverage tests
-
----
+**Agents and evals:** Claude Code, Codex, MCP, function calling, PydanticAI, Harbor, eval harnesses, A/B gating, calibration audits, golden-file tests
+**ML and RL:** PyTorch, Hugging Face Transformers, PPO, A*-PO, REINFORCE, MCTS, scikit-learn, Modal
+**Retrieval and data:** RAG, Pinecone, embeddings, Document AI, PostgreSQL, DuckDB, Redis, PySpark, Databricks, Airflow
+**Product and infra:** Python, TypeScript, SQL, FastAPI, Next.js, React, React Native, Docker, GitHub Actions, GCP, AWS, Azure
+**Quant:** Monte Carlo, VaR and ES, backtesting, PCA, stress testing
 
 ### Reach me
 
-[LinkedIn](https://www.linkedin.com/in/nikhilpandey19) · [Portfolio](https://portfolio-nikhilpandey.netlify.app/) · [Email](mailto:npandey0799@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/nikhilpandey19) · [Live project](https://eqd-risk-engine.vercel.app/) · npandey0799@gmail.com
