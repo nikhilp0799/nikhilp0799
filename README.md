@@ -17,6 +17,14 @@ Since then I build the gates: deterministic verifiers that override the model wh
 
 ---
 
+### Now building: [noticewise](https://github.com/nikhilp0799/noticewise) · *just started, plan public, results posted as they land*
+
+People lose benefits they still qualify for because of paperwork, not eligibility: in the Medicaid unwinding, 69% of disenrollments were for procedural reasons. noticewise is a voice-first, multilingual assistant: photograph an official letter, ask in your own language what it means, and hear the deadline, what to send, a checklist and a draft reply. It runs on small vision, speech and language models that keep sensitive documents on hardware you control. The rule that shapes everything: **no date, amount or case number is spoken unless a verifier ties it to the place in the photo it came from**, and the headline metric is zero confidently wrong deadlines.
+
+The build covers the whole stack, each step measured against an alternative: document vision (OCR vs VLM), speech (cascade vs end-to-end), retrieval over program rules, tool-calling agents over MCP, a grounding verifier and prompt-injection suite, an eval harness gated in CI, vLLM and Apple-Silicon serving, quantization, and SFT, GRPO and multi-turn RL with reward hacking watched for on purpose. Scope comes from conversations with benefits navigators first.
+
+---
+
 ### Recent work
 
 **Terminal-Bench 3 study** · *can a fully specified, honestly graded task beat a frontier coding agent?*
