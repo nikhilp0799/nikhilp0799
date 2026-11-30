@@ -35,20 +35,6 @@ React Native and TypeScript app on a Python and PostgreSQL API. Exactly-once led
 
 ---
 
-### Selected projects
-
-| Project | What it is | Result |
-|---|---|---|
-| **Policy optimization from scratch** | PPO with GAE and a learned critic, an advantage-weighted variant with a smooth-max reference baseline, and REINFORCE, implemented against Qwen2.5-3B without reference code | 88% on countdown and multiplication, 39+ H100 runs |
-| **Learned agent orchestration** | A REINFORCE controller that picks reasoning and validation operators per problem, optimizing score minus weighted cost | 87.8% pass@1 (144/164) on HumanEval+ |
-| **Derivatives risk engine** | Arbitrage-free SVI surfaces, VaR and ES by full revaluation, Kupiec and Christoffersen backtests, PCA factors, reverse stress | Two independent risk methods, cross-validated |
-| **MCTS + LLM-guided search** | Monte Carlo Tree Search with UCT from scratch, extended with language-model priors for the 24-Game | 80% vs 60% heuristic baseline |
-| **Multi-armed bandits** | ε-greedy and gradient bandits, softmax preferences with and without a baseline | Sutton & Barto Fig. 2.2 reproduced, 2,000 × 1,000 |
-
-Every figure here traces to a log, CSV or checkpoint in its repo. I audited them myself and removed the ones that didn't.
-
----
-
 ### Stack
 
 **Agents and evals:** Claude Code, Codex, MCP, function calling, PydanticAI, Harbor, eval harnesses, A/B gating, calibration audits, golden-file tests
