@@ -1,7 +1,7 @@
 # Nikhil Pandey
 
 **I build AI agents, the environments they run in, and the checks that tell you when to trust them.**
-Boston, MA · moving to SF or NYC · M.S. Information Systems, Northeastern (Dec 2026) · available January 2027
+Boston, MA · M.S. Information Systems, Northeastern (Dec 2026) · available January 2027
 
 ---
 
